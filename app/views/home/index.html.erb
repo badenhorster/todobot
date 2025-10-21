@@ -1,0 +1,127 @@
+<div class="container" data-controller="push-notifications">
+  <h1>Rails 8 with Solid Queue & WebPush</h1>
+
+  <div class="card">
+    <h2>Push Notifications Demo</h2>
+    <p>This application demonstrates Rails 8 with Solid Queue for scheduled jobs and WebPush for browser notifications.</p>
+
+    <div id="notification-status">
+      <p class="status-message">Checking notification support...</p>
+    </div>
+
+    <div id="notification-actions" style="display: none;">
+      <button id="subscribe-btn" class="btn btn-primary" data-action="click->push-notifications#subscribe">Enable Notifications</button>
+      <button id="unsubscribe-btn" class="btn btn-secondary" style="display: none;" data-action="click->push-notifications#unsubscribe">Disable Notifications</button>
+      <button id="test-notification-btn" class="btn btn-success" style="display: none;" data-action="click->push-notifications#sendTestNotification">Send Test Notification</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Scheduled Jobs</h2>
+    <p>The application has a scheduled job that runs daily to send reminder notifications to all subscribers.</p>
+    <p>Check <code>config/recurring.yml</code> to see the configured scheduled jobs.</p>
+  </div>
+
+  <div class="card">
+    <h2>Features</h2>
+    <ul>
+      <li>Rails 8.0 with modern defaults</li>
+      <li>Solid Queue for background and scheduled jobs</li>
+      <li>WebPush for browser notifications</li>
+      <li>Progressive Web App (PWA) ready</li>
+      <li>Service Worker for offline support</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    color: #555;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-primary {
+    background: #007bff;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+
+  .btn-secondary {
+    background: #6c757d;
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background: #545b62;
+  }
+
+  .btn-success {
+    background: #28a745;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background: #218838;
+  }
+
+  .status-message {
+    padding: 1rem;
+    border-radius: 4px;
+    background: #e7f3ff;
+    color: #004085;
+  }
+
+  .status-message.success {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  .status-message.error {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  ul {
+    line-height: 1.8;
+  }
+
+  code {
+    background: #f4f4f4;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: monospace;
+  }
+</style>
